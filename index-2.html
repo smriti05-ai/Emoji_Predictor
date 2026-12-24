@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Emoji Predictor 😄</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f9fafb;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+    h2 {
+      color: #333;
+    }
+    input, button {
+      padding: 10px;
+      margin: 10px;
+      font-size: 16px;
+    }
+    button {
+      background: #4f46e5;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+    button:hover {
+      background: #4338ca;
+    }
+  </style>
+</head>
+<body>
+  <h2>Emoji Predictor 😄</h2>
+  <input type="text" id="textInput" placeholder="Type something...">
+  <button onclick="predictEmoji()">Predict</button>
+  <h3 id="result"></h3>
+
+  <script>
+    async function predictEmoji() {
+      const text = document.getElementById('textInput').value;
+      const res = await fetch('https://urban-happiness-9v77gqxpwpxcxr46-8000.app.github.dev/predict', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text })
+      });
+      const data = await res.json();
+      document.getElementById('result').innerText = "Predicted Emoji: " + data.emoji;
+    }
+  </script>
+</body>
+</html>
